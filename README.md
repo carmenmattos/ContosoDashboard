@@ -238,11 +238,6 @@ ContosoDashboard/
 
 The default connection string in `appsettings.json` uses SQL Server LocalDB:
 
-```json
-"ConnectionStrings": {
-  "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=ContosoDashboard;Trusted_Connection=True;MultipleActiveResultSets=true"
-}
-```
 
 Update this if using a different SQL Server instance.
 

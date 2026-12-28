@@ -1,50 +1,86 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: Unratified scaffold → 1.0.0
+Modified principles: None; this establishes the initial five principles.
+Added sections: Core Principles (five principles), Project Constraints, Development Workflow.
+Removed sections: None.
+-->
+
+# ContosoDashboard Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Training-Only Scope
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every change MUST support ContosoDashboard's educational purpose. The application MUST be
+described as training-only and not production-ready. Mock authentication, simplified controls, and
+known limitations MUST remain clearly documented; training behavior MUST NOT be presented as a
+production security pattern.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Offline-First, Layered Design
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Features MUST work locally without cloud services or external runtime dependencies unless an
+approved specification explicitly changes that constraint. UI, business logic, and infrastructure
+responsibilities MUST remain separated. Infrastructure abstractions MUST be used when they enable
+local operation, isolated testing, or a credible implementation swap; abstractions and rewrites
+without a demonstrated need MUST be avoided.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Least-Privilege Security
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Authentication and authorization MUST be enforced on the server and at service boundaries, not
+solely in the UI. Resource access MUST be scoped to the authenticated user's permissions, including
+ownership or membership checks where applicable. User-controlled input MUST NOT be trusted for
+resource paths or access decisions. Security limitations and any exceptions MUST be documented;
+security-sensitive behavior MUST have tests for allowed and denied access.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Validated Input and Consistent Data
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Inputs MUST be validated at system boundaries, and business rules MUST be enforced before data is
+persisted. Changes MUST preserve entity relationships and prevent partial or orphaned state when
+operations span storage and the database. Persistence or contract changes MUST include appropriate
+validation and compatibility checks.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Tested, Maintainable Changes
+
+New behavior and bug fixes MUST include focused automated tests for their expected behavior and
+important failure cases. Changes MUST be validated with the applicable test suite and build; any
+validation that cannot be run or any remaining failure MUST be reported. Code and documentation
+MUST keep the training implementation understandable and its operational limitations explicit.
+
+## Project Constraints
+
+ContosoDashboard uses ASP.NET Core 8, Blazor Server, Entity Framework Core, and SQL Server (LocalDB or compatible local container/instance). Local development and training MUST remain usable offline. File handling MUST use local
+storage outside web-accessible directories and authorization-controlled access paths. Storage
+abstractions MAY support a future migration, but cloud services and production identity providers
+are not part of the current training runtime. Project documentation and specifications MUST
+distinguish current behavior from proposed or future capabilities.
+Database queries and page loads SHOULD avoid unnecessary overhead to keep local training performance responsive.
+
+## Development Workflow
+
+Feature specifications MUST identify user-visible behavior, authorization boundaries, data
+validation, offline/local requirements, and testable acceptance criteria. Plans MUST account for
+the existing layered architecture and keep scope proportionate to the training purpose.
+Implementation MUST follow the approved specification, add or update automated tests, and update
+documentation when behavior, setup, or known limitations change. Before review, run the relevant
+tests and build; reviewers MUST verify security boundaries, data consistency, offline operation,
+and consistency with this constitution. Deviations MUST be explained and approved through the
+governance process.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs project specifications, plans, implementation, and review. Amendments
+MUST include a written rationale and an assessment of impacts on existing behavior and project
+constraints. A project maintainer MUST review and approve the amendment before it is treated as
+authoritative. Related specifications and plans MUST be reconciled when an amendment changes their
+requirements.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning follows Semantic Versioning: MAJOR for incompatible principle or governance changes,
+MINOR for new principles or materially expanded requirements, and PATCH for clarifications or
+non-semantic refinements. Every amendment MUST update the version and last-amended date.
+
+Implementation and review MUST check compliance with this constitution. Non-compliance MUST be
+corrected or documented with its rationale and maintainer approval before merge. Reviewers MUST
+not treat this training project's mock controls or documented examples as production approval.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28

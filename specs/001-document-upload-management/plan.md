@@ -74,10 +74,11 @@ ContosoDashboard/
 ├── Pages/
 │   ├── Documents.razor
 │   └── DocumentContent.cshtml
-└── Tests/
-    ├── DocumentAuthorizationTests.cs
-    ├── DocumentServiceTests.cs
-    └── DocumentStorageTests.cs
+
+ContosoDashboard.Tests/
+├── DocumentAuthorizationTests.cs
+├── DocumentServiceTests.cs
+└── DocumentStorageTests.cs
 ```
 
 **Structure Decision**: Extend the existing single-project ASP.NET Core/Blazor Server application. Keep UI pages in `Pages`, persistence entities in `Models` and `Data`, authorization and storage behind services, and use authenticated Razor Page or controller endpoints for byte delivery. Do not add a separate API deployment or frontend project.

@@ -43,7 +43,7 @@ An employee finds documents they own, documents shared with them, or documents a
 5. **Given** a document's owner, **When** they change its title, description, category, or tags or replace its file, **Then** the updated information or file is reflected in the document.
 6. **Given** a document's owner or an authorized project manager, **When** they confirm deletion, **Then** the document and its stored file are permanently removed; **when** deletion is not permitted, **Then** no removal occurs.
 7. **Given** a user is not entitled to see a document, **When** they search or try to access it directly, **Then** its metadata and contents are not disclosed.
-8. **Given** a Team Lead views a team member's document, **When** they use the Team Lead role to access it, **Then** they can view and download it but cannot edit its metadata, replace it, share it, or delete it solely by virtue of that role.
+8. **Given** a document was uploaded by a user assigned to at least one project team the Team Lead also belongs to, **When** the Team Lead accesses it using the Team Lead role, **Then** they can view and download it but cannot edit its metadata, replace it, share it, or delete it solely by virtue of that role.
 
 ---
 
@@ -99,7 +99,7 @@ An employee sees recent uploads and a document count on the dashboard. Administr
 - **FR-006**: The system MUST record each document's upload date and time, uploader, size, and file type in addition to the user-provided metadata.
 - **FR-007**: The system MUST provide a malware-checking capability before a file is made available; offline training use MAY simulate the check and MUST NOT depend on an external cloud service.
 - **FR-008**: The system MUST limit document upload, visibility, download, preview, edit, replacement, sharing, and deletion to users authorized for the action. An employee MUST be limited to their own documents and projects to which they are assigned, subject to explicit sharing; project team members MUST be able to view and download project documents; administrators MUST have access to all documents for audit and compliance.
-- **FR-009**: Team Leads MUST be able to view and download documents uploaded by their team members. The Team Lead role alone MUST NOT grant permission to edit metadata, replace files, share, or delete those documents.
+- **FR-009**: Team Leads MUST be able to view and download documents uploaded by users assigned to at least one project team the Team Lead also belongs to. The Team Lead role alone MUST NOT grant permission to edit metadata, replace files, share, or delete those documents.
 - **FR-010**: The system MUST let a document owner edit its title, description, category, and tags, and replace its file with an updated version.
 - **FR-011**: The system MUST let document owners delete their own documents and Project Managers delete documents associated with their projects, after user confirmation; confirmed deletion MUST permanently remove the document.
 - **FR-012**: The system MUST allow document owners to share documents with specific users or project teams. Sharing MUST notify recipients in-app and list the document in each recipient's “Shared with Me” section. Shared access MUST NOT permit management of the document unless the recipient has a separate role-based permission.
@@ -129,11 +129,12 @@ An employee sees recent uploads and a document count on the dashboard. Administr
 - Existing application roles and project assignments determine access; the feature does not introduce a new identity system.
 - Supported documents are limited to the types and per-file size listed in FR-002 and FR-003.
 - Sharing with a “team” means sharing with an existing project team.
+- For Team Lead document access, a team member is a user assigned to at least one project team the Team Lead also belongs to.
 
 ### Assumptions
 
 - Sharing grants recipients permission to view, preview, and download, but does not by itself grant edit, replacement, or deletion rights.
-- Team Leads can view and download documents uploaded by their team members; other actions require a separate permission.
+- Team Leads can view and download documents uploaded by users who share at least one project-team assignment with them; other actions require a separate permission.
 - A user with no project association can still upload a document they own, and its visibility is restricted to that user, explicitly shared recipients, and administrators.
 - If an upload cannot be completed, the system will report failure and will not expose an incomplete document.
 - Document access is checked using current permissions at the time of each search or access attempt.

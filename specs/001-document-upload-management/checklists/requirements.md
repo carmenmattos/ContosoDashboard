@@ -31,7 +31,7 @@
 
 ## Validation Notes
 
-- **Clarifications resolved**: Team Leads may view and download their team members' documents, but the Team Lead role alone does not grant edit, replacement, sharing, or deletion rights. Sharing with a “team” means sharing with an existing project team.
+- **Clarifications resolved**: For Team Lead access, team members are users assigned to at least one project team the Team Lead also belongs to. Team Leads may view and download those users' documents, but the Team Lead role alone does not grant edit, replacement, sharing, or deletion rights. Sharing with a “team” means sharing with an existing project team.
 - **Implementation detail constraint retained**: The source explicitly requires local storage and offline operation. The specification retains this as FR-021 rather than silently discarding that constraint; implementation and migration mechanisms were otherwise excluded.
 - The resolved clarifications and acceptance criteria make the specification ready for planning. The two unchecked implementation-detail items reflect the source-mandated local storage constraint, which must be preserved.
 

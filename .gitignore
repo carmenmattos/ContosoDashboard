@@ -349,3 +349,7 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
+
+# Local document bytes and environment secrets
+ContosoDashboard/App_Data/
+.env*

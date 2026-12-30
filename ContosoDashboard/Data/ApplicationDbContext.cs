@@ -17,6 +17,10 @@ public class ApplicationDbContext : DbContext
     public DbSet<Notification> Notifications { get; set; } = null!;
     public DbSet<ProjectMember> ProjectMembers { get; set; } = null!;
     public DbSet<Announcement> Announcements { get; set; } = null!;
+    public DbSet<Document> Documents { get; set; } = null!;
+    public DbSet<DocumentTag> DocumentTags { get; set; } = null!;
+    public DbSet<DocumentAccessGrant> DocumentAccessGrants { get; set; } = null!;
+    public DbSet<DocumentActivity> DocumentActivities { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -60,8 +64,55 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Notification>()
             .HasIndex(n => new { n.UserId, n.IsRead });
 
+        modelBuilder.Entity<Notification>()
+            .HasOne(n => n.Document)
+            .WithMany()
+            .HasForeignKey(n => n.DocumentId)
+            .OnDelete(DeleteBehavior.SetNull);
+
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)
+            .IsUnique();
+
+        modelBuilder.Entity<Document>()
+            .Property(d => d.Category)
+            .HasConversion<string>();
+
+        modelBuilder.Entity<Document>()
+            .HasMany(d => d.Tags)
+            .WithOne(t => t.Document)
+            .HasForeignKey(t => t.DocumentId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Document>()
+            .HasMany(d => d.AccessGrants)
+            .WithOne(g => g.Document)
+            .HasForeignKey(g => g.DocumentId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Document>()
+            .HasMany(d => d.Activities)
+            .WithOne(a => a.Document)
+            .HasForeignKey(a => a.DocumentId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        modelBuilder.Entity<Document>()
+            .HasOne(d => d.Uploader)
+            .WithMany()
+            .HasForeignKey(d => d.UploaderId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Document>()
+            .HasIndex(d => d.UploaderId);
+        modelBuilder.Entity<Document>()
+            .HasIndex(d => d.ProjectId);
+        modelBuilder.Entity<Document>()
+            .HasIndex(d => d.UploadDateUtc);
+        modelBuilder.Entity<DocumentTag>()
+            .HasIndex(t => new { t.DocumentId, t.Name })
+            .IsUnique();
+        modelBuilder.Entity<DocumentAccessGrant>()
+            .HasIndex(g => new { g.DocumentId, g.UserId, g.ProjectId })
             .IsUnique();
 
         // Seed initial data

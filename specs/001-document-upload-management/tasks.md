@@ -17,10 +17,10 @@
 
 **Purpose**: Project initialization and shared feature structure
 
-- [ ] T001 [P] Create the document storage configuration section and default local application-data directory setting in `ContosoDashboard/appsettings.json` and `ContosoDashboard/appsettings.Development.json`
-- [ ] T002 [P] Add the document test project `ContosoDashboard.Tests/ContosoDashboard.Tests.csproj` with Microsoft.NET.Test.Sdk, xUnit, EF Core in-memory support, and references to `ContosoDashboard/ContosoDashboard.csproj`
-- [ ] T003 [P] Create the document feature folders `ContosoDashboard/Models/`, `ContosoDashboard/Services/`, `ContosoDashboard/Pages/`, and `ContosoDashboard/Data/Migrations/` if missing
-- [ ] T004 Add reusable upload and document DTO request/response types in `ContosoDashboard/Models/DocumentContracts.cs`
+- [X] T001 [P] Update the document storage configuration section and default local application-data directory setting in `ContosoDashboard/appsettings.json` and `ContosoDashboard/appsettings.Development.json`
+- [X] T002 [P] Add the document test project `ContosoDashboard.Tests/ContosoDashboard.Tests.csproj` with Microsoft.NET.Test.Sdk, xUnit, EF Core in-memory support, and references to `ContosoDashboard/ContosoDashboard.csproj`
+- [X] T003 [P] Create the document feature folders `ContosoDashboard/Models/`, `ContosoDashboard/Services/`, `ContosoDashboard/Pages/`, and `ContosoDashboard/Data/Migrations/` if missing
+- [X] T004 Add reusable upload and document DTO request/response types in `ContosoDashboard/Models/DocumentContracts.cs`
 
 ---
 
@@ -30,20 +30,20 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T005 [P] Implement Document in `ContosoDashboard/Models/Document.cs` with DocumentId "Generated"; Title "Required, 1–255 characters"; Description "Optional, maximum 2000 characters"; Category "Required, stored as text via EF Core conversion; allowed values: Project Documents, Team Resources, Personal Files, Reports, Presentations, Other"; Tags "Optional user-defined tags, trimmed and deduplicated"; UploaderId "Required"; UploadDateUtc "Set on creation"; SizeBytes "1–26,214,400 bytes; exactly the stored file size"; OriginalFileName "Required, metadata only; never used as a storage path"; ContentType "Server-confirmed allowlisted MIME type"; StorageKey "Random opaque key; no user-controlled path"; ProjectId "Optional"; TaskId "Optional; must inherit its project"; MalwareStatus "Pending, PassedSimulation, Rejected"; IsAvailable "True only after validation and metadata commit" in `ContosoDashboard/Models/Document.cs`
-- [ ] T006 [P] Implement DocumentTag in `ContosoDashboard/Models/DocumentTag.cs` with DocumentTagId "Key", DocumentId "Required FK", and Name "Required, trimmed, 1–50 characters; unique per document"
-- [ ] T007 [P] Implement DocumentAccessGrant in `ContosoDashboard/Models/DocumentAccessGrant.cs` with DocumentAccessGrantId "Key", DocumentId "Required FK", UserId "Optional FK; mutually exclusive with ProjectId", ProjectId "Optional FK representing existing project-team sharing; mutually exclusive with UserId", GrantedByUserId "Required existing uploader/authorized owner", and GrantedAtUtc "Creation timestamp"
-- [ ] T008 [P] Implement DocumentActivity in `ContosoDashboard/Models/DocumentActivity.cs` with DocumentActivityId "Key", DocumentId "Nullable only for a failed/deleted record context if audit requirements need an identifier", Action "Upload, Download, Preview, UpdateMetadata, ReplaceFile, Delete, Share, RevokeShare", ActorUserId "Required existing user", OccurredAtUtc "Required", ProjectId "Optional snapshot/context", TaskId "Optional snapshot/context", and Outcome "Success or Denied"
-- [ ] T009 Add EF Core entity sets and required relationships for Document, DocumentTag, DocumentAccessGrant, and DocumentActivity in `ContosoDashboard/Data/ApplicationDbContext.cs`
-- [ ] T010 Extend the existing Notification entity in `ContosoDashboard/Models/Notification.cs` with DocumentId "Optional FK for document sharing/project updates", UserId "Existing recipient", Type "Add DocumentShared and ProjectDocumentAdded", and Title/Message "Server-generated with document title"
-- [ ] T011 Create an EF Core migration for document entities, grants, tags, activity, indexes, and notification document context in `ContosoDashboard/Data/Migrations/`
-- [ ] T012 Implement local filesystem storage with server-controlled random opaque paths outside `wwwroot` in `ContosoDashboard/Services/DocumentStorageService.cs`
-- [ ] T013 Implement centralized owner, project membership/manager, Team Lead shared-team, explicit grant, and Administrator authorization decisions in `ContosoDashboard/Services/DocumentAuthorizationService.cs`
-- [ ] T014 Implement server-side upload allowlists, signature checks where practical, maximum size, required metadata, and malware simulation in `ContosoDashboard/Services/DocumentService.cs`
-- [ ] T015 Register `DocumentStorageService`, `DocumentAuthorizationService`, `DocumentService`, and dashboard/report services and document storage options in `ContosoDashboard/Program.cs`
-- [ ] T016 Add authenticated document upload, download, preview, delete, and share endpoint routing in `ContosoDashboard/Pages/DocumentContent.cshtml.cs` and `ContosoDashboard/Pages/DocumentContent.cshtml`
-- [ ] T017 [P] Add authorization matrix tests for owner, project member, Team Lead, explicit recipient, project manager, administrator, and denied users in `ContosoDashboard.Tests/DocumentAuthorizationTests.cs`
-- [ ] T018 [P] Add storage tests for write, replace, orphan cleanup, delete, and failure behavior in `ContosoDashboard.Tests/DocumentStorageTests.cs`
+- [X] T005 [P] Implement Document in `ContosoDashboard/Models/Document.cs` with DocumentId "Generated"; Title "Required, 1–255 characters"; Description "Optional, maximum 2000 characters"; Category "Required, stored as text via EF Core conversion; allowed values: Project Documents, Team Resources, Personal Files, Reports, Presentations, Other"; Tags "Optional user-defined tags, trimmed and deduplicated"; UploaderId "Required"; UploadDateUtc "Set on creation"; SizeBytes "1–26,214,400 bytes; exactly the stored file size"; OriginalFileName "Required, metadata only; never used as a storage path"; ContentType "Server-confirmed allowlisted MIME type"; StorageKey "Random opaque key; no user-controlled path"; ProjectId "Optional"; TaskId "Optional; must inherit its project"; MalwareStatus "Pending, PassedSimulation, Rejected"; IsAvailable "True only after validation and metadata commit" in `ContosoDashboard/Models/Document.cs`
+- [X] T006 [P] Implement DocumentTag in `ContosoDashboard/Models/DocumentTag.cs` with DocumentTagId "Key", DocumentId "Required FK", and Name "Required, trimmed, 1–50 characters; unique per document"
+- [X] T007 [P] Implement DocumentAccessGrant in `ContosoDashboard/Models/DocumentAccessGrant.cs` with DocumentAccessGrantId "Key", DocumentId "Required FK", UserId "Optional FK; mutually exclusive with ProjectId", ProjectId "Optional FK representing existing project-team sharing; mutually exclusive with UserId", GrantedByUserId "Required existing uploader/authorized owner", and GrantedAtUtc "Creation timestamp"
+- [X] T008 [P] Implement DocumentActivity in `ContosoDashboard/Models/DocumentActivity.cs` with DocumentActivityId "Key", DocumentId "Nullable only for a failed/deleted record context if audit requirements need an identifier", Action "Upload, Download, Preview, UpdateMetadata, ReplaceFile, Delete, Share, RevokeShare", ActorUserId "Required existing user", OccurredAtUtc "Required", ProjectId "Optional snapshot/context", TaskId "Optional snapshot/context", and Outcome "Success or Denied"
+- [X] T009 Add EF Core entity sets and required relationships for Document, DocumentTag, DocumentAccessGrant, and DocumentActivity in `ContosoDashboard/Data/ApplicationDbContext.cs`
+- [X] T010 Extend the existing Notification entity in `ContosoDashboard/Models/Notification.cs` with DocumentId "Optional FK for document sharing/project updates", UserId "Existing recipient", Type "Add DocumentShared and ProjectDocumentAdded", and Title/Message "Server-generated with document title"
+- [X] T011 Create an EF Core migration for document entities, grants, tags, activity, indexes, and notification document context in `ContosoDashboard/Data/Migrations/`
+- [X] T012 Implement local filesystem storage with server-controlled random opaque paths outside `wwwroot` in `ContosoDashboard/Services/DocumentStorageService.cs`
+- [X] T013 Implement centralized owner, project membership/manager, Team Lead shared-team, explicit grant, and Administrator authorization decisions in `ContosoDashboard/Services/DocumentAuthorizationService.cs`
+- [X] T014 Implement server-side upload allowlists, signature checks where practical, maximum size, required metadata, and malware simulation in `ContosoDashboard/Services/DocumentService.cs`
+- [X] T015 Register `DocumentStorageService`, `DocumentAuthorizationService`, `DocumentService`, and dashboard/report services and document storage options in `ContosoDashboard/Program.cs`
+- [X] T016 Add authenticated document upload, download, preview, delete, and share endpoint routing in `ContosoDashboard/Pages/DocumentContent.cshtml.cs` and `ContosoDashboard/Pages/DocumentContent.cshtml`
+- [X] T017 [P] Add authorization matrix tests for owner, project member, Team Lead, explicit recipient, project manager, administrator, and denied users in `ContosoDashboard.Tests/DocumentAuthorizationTests.cs`
+- [X] T018 [P] Add storage tests for write, replace, orphan cleanup, delete, and failure behavior in `ContosoDashboard.Tests/DocumentStorageTests.cs`
 
 **Checkpoint**: Foundation ready; all user stories can now begin
 
@@ -57,20 +57,20 @@
 
 ### Tests for User Story 1
 
-- [ ] T019 [P] [US1] Add upload validation tests for title/category, category allowlist, 25 MB limit, and supported MIME/extension/signature checks in `ContosoDashboard.Tests/DocumentServiceTests.cs`
-- [ ] T020 [US1] Add interrupted upload and compensating cleanup tests for storage and metadata failures in `ContosoDashboard.Tests/DocumentServiceTests.cs`
-- [ ] T021 [P] [US1] Add project/task authorization and inheritance tests for uploads in `ContosoDashboard.Tests/DocumentAuthorizationTests.cs`
+- [X] T019 [P] [US1] Add upload validation tests for title/category, category allowlist, 25 MB limit, and supported MIME/extension/signature checks in `ContosoDashboard.Tests/DocumentServiceTests.cs`
+- [X] T020 [US1] Add interrupted upload and compensating cleanup tests for storage and metadata failures in `ContosoDashboard.Tests/DocumentServiceTests.cs`
+- [X] T021 [P] [US1] Add project/task authorization and inheritance tests for uploads in `ContosoDashboard.Tests/DocumentAuthorizationTests.cs`
 
 ### Implementation for User Story 1
 
-- [ ] T022 [P] [US1] Implement `POST /documents/upload` multipart handling and one success/failure result per file in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
-- [ ] T023 [P] [US1] Implement per-file metadata validation and category allowlist in `ContosoDashboard/Services/DocumentService.cs`
-- [ ] T024 [P] [US1] Implement random StorageKey generation and transactional-or-compensating local byte write in `ContosoDashboard/Services/DocumentStorageService.cs`
-- [ ] T025 [US1] Implement malware simulation, metadata commit, IsAvailable assignment, and upload activity recording in `ContosoDashboard/Services/DocumentService.cs`
-- [ ] T026 [US1] Implement project and task association validation so TaskId "must inherit its project" and the selected project requires requester access in `ContosoDashboard/Services/DocumentService.cs`
-- [ ] T027 [US1] Create the Documents page upload UI with no more than three clicks, progress, and per-file results in `ContosoDashboard/Pages/Documents.razor`
-- [ ] T028 [US1] Display Personal Uploaded Documents with title, category, upload date, file size, and optional project in `ContosoDashboard/Pages/Documents.razor`
-- [ ] T029 [US1] Record successful uploads and denied/failed upload attempts as DocumentActivity outcomes in `ContosoDashboard/Services/DocumentService.cs`
+- [X] T022 [P] [US1] Implement `POST /api/documents/upload` multipart handling and one success/failure result per file in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
+- [X] T023 [P] [US1] Implement per-file metadata validation and category allowlist in `ContosoDashboard/Services/DocumentService.cs`
+- [X] T024 [P] [US1] Implement random StorageKey generation and transactional-or-compensating local byte write in `ContosoDashboard/Services/DocumentStorageService.cs`
+- [X] T025 [US1] Implement malware simulation, metadata commit, IsAvailable assignment, and upload activity recording in `ContosoDashboard/Services/DocumentService.cs`
+- [X] T026 [US1] Implement project and task association validation so TaskId "must inherit its project" and the selected project requires requester access in `ContosoDashboard/Services/DocumentService.cs`
+- [X] T027 [US1] Create the Documents page upload UI with no more than three clicks, progress, and per-file results in `ContosoDashboard/Pages/Documents.razor`
+- [X] T028 [US1] Display Personal Uploaded Documents with title, category, upload date, file size, and optional project in `ContosoDashboard/Pages/Documents.razor`
+- [X] T029 [US1] Record successful uploads and denied/failed upload attempts as DocumentActivity outcomes in `ContosoDashboard/Services/DocumentService.cs`
 
 **Checkpoint**: User Story 1 should upload, validate, organize, and independently test document intake
 
@@ -91,11 +91,11 @@
 ### Implementation for User Story 2
 
 - [ ] T033 [P] [US2] Implement authorized document list/search/sort/filter queries in `ContosoDashboard/Services/DocumentService.cs`
-- [ ] T034 [P] [US2] Implement `GET /documents` query parameter handling and authorization-filtered metadata responses in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
+- [ ] T034 [P] [US2] Implement GET /api/documents/list` query parameter handling and authorization-filtered metadata responses in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
 - [ ] T035 [P] [US2] Implement the searchable/filterable/sortable document list UI in `ContosoDashboard/Pages/Documents.razor`
-- [ ] T036 [US2] Implement owner-only `PUT /documents/{documentId}` metadata updates and DocumentTag "trimmed, 1–50 characters; unique per document" handling in `ContosoDashboard/Services/DocumentService.cs`
+- [ ] T036 [US2] Implement owner-only `PUT /api/documents/update` metadata updates and DocumentTag "trimmed, 1–50 characters; unique per document" handling in `ContosoDashboard/Services/DocumentService.cs`
 - [ ] T037 [US2] Implement owner-only file replacement in `ContosoDashboard/Services/DocumentService.cs` so replacement remains intact on failure and uses SizeBytes "1–26,214,400 bytes; exactly the stored file size"
-- [ ] T038 [US2] Implement `GET /documents/{documentId}/download` and preview with current authorization and server-confirmed content type in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
+- [ ] T038 [US2] Implement `GET /api/documents/download` and `GET /api/documents/preview` with current authorization and server-confirmed content type in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
 - [ ] T039 [US2] Implement PDF/image preview links and download controls in `ContosoDashboard/Pages/Documents.razor`
 - [ ] T040 [US2] Implement owner or Project Manager deletion, user confirmation, permanent metadata/byte removal, and failure-safe response in `ContosoDashboard/Services/DocumentService.cs`
 - [ ] T041 [US2] Record download, preview, update, replacement, and deletion activity in `ContosoDashboard/Services/DocumentService.cs`
@@ -118,7 +118,7 @@
 ### Implementation for User Story 3
 
 - [ ] T044 [P] [US3] Implement DocumentAccessGrant creation and revocation with mutually exclusive user/project targets in `ContosoDashboard/Services/DocumentService.cs`
-- [ ] T045 [P] [US3] Implement owner-only `POST /documents/{documentId}/share` and `DELETE /documents/{documentId}/share/{grantId}` in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
+- [ ] T045 [P] [US3] Implement owner-only `POST /api/documents/share` and `DELETE /api/documents/revoke-share` in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
 - [ ] T046 [US3] Create in-app `DocumentShared` notifications for explicit recipient users and project-team recipients in `ContosoDashboard/Services/NotificationService.cs`
 - [ ] T047 [US3] Add the Shared with Me document view and recipient-only access controls in `ContosoDashboard/Pages/Documents.razor`
 - [ ] T048 [US3] Add task document upload and inherited project association to `ContosoDashboard/Pages/Tasks.razor` and `ContosoDashboard/Services/DocumentService.cs`
@@ -145,7 +145,7 @@
 - [ ] T053 [P] [US4] Implement owned document count and five newest upload queries in `ContosoDashboard/Services/DashboardService.cs`
 - [ ] T054 [P] [US4] Add recent-document and document-count dashboard UI in `ContosoDashboard/Pages/Index.razor`
 - [ ] T055 [US4] Implement Administrator-only document report queries for uploaded types, active uploaders, and access patterns in `ContosoDashboard/Services/DocumentActivityReportService.cs`
-- [ ] T056 [US4] Implement `GET /administration/document-reports` with Administrator authorization in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
+- [ ] T056 [US4] Implement `GET /api/administration/document-reports` with Administrator authorization in `ContosoDashboard/Pages/DocumentContent.cshtml.cs`
 - [ ] T057 [US4] Add the Administrator document report UI in `ContosoDashboard/Pages/DocumentReports.razor`
 - [ ] T058 [US4] Ensure every upload, download, preview, delete, share, and revoke action writes queryable DocumentActivity context in `ContosoDashboard/Services/DocumentService.cs`
 

@@ -2,13 +2,15 @@
 
 The Blazor UI uses application services for document operations. Byte delivery and upload transfer use authenticated HTTP endpoints because browsers need direct request/response semantics.
 
+Document HTTP endpoints use the `/api` prefix so they do not conflict with the Blazor `/documents` page.
+
 ## Authentication
 
 Every endpoint requires the existing cookie-authenticated user. Authorization failures return `404` for hidden resources where possible, or `403` for explicitly known but forbidden management operations.
 
 ## Upload
 
-`POST /documents/upload`
+`POST /api/documents/upload`
 
 Multipart form fields:
 
@@ -29,7 +31,7 @@ Result:
 
 ## Search/List
 
-`GET /documents`
+`GET /api/documents/list`
 
 Query parameters:
 
@@ -47,13 +49,13 @@ The response contains only metadata the requester is authorized to see.
 
 ## Metadata
 
-`PUT /documents/{documentId}`
+`PUT /api/documents/update?documentId={documentId}`
 
 Body: title, description, category, tags.
 
 Authorization: owner only.
 
-`POST /documents/{documentId}/replace`
+`POST /api/documents/replace?documentId={documentId}`
 
 Multipart: `File`, maximum 25 MB.
 
@@ -61,19 +63,19 @@ Authorization: owner only.
 
 ## Download
 
-`GET /documents/{documentId}/download`
+`GET /api/documents/download?documentId={documentId}`
 
 Checks current authorization immediately before delivery. Success uses the server-confirmed content type and `Content-Disposition: attachment`.
 
 ## Preview
 
-`GET /documents/{documentId}/preview`
+`GET /api/documents/preview?documentId={documentId}`
 
 Only PDF and supported image content types are served inline. Success uses `Content-Disposition: inline`; unauthorized or unsupported requests are denied.
 
 ## Delete
 
-`DELETE /documents/{documentId}`
+`DELETE /api/documents/delete?documentId={documentId}`
 
 Authorization: owner or Project Manager for a document associated with that manager's project.
 
@@ -81,7 +83,7 @@ Success permanently removes local bytes and database metadata. A storage failure
 
 ## Sharing
 
-`POST /documents/{documentId}/share`
+`POST /api/documents/share?documentId={documentId}`
 
 Body:
 
@@ -96,7 +98,7 @@ Authorization: owner only.
 
 On success, create access grants and in-app notifications for the recipients represented by user IDs and project-team members.
 
-`DELETE /documents/{documentId}/share/{grantId}`
+`DELETE /api/documents/revoke-share?documentId={documentId}&grantId={grantId}`
 
 Authorization: owner only. Revocation is effective immediately for subsequent access checks.
 
@@ -108,7 +110,7 @@ Dashboard metadata is exposed through `DocumentService`/`DashboardService` rathe
 - five newest owned documents
 - recent document activity for authorized UI contexts
 
-`GET /administration/document-reports`
+`GET /api/administration/document-reports`
 
 Administrator-only report request. The response includes:
 

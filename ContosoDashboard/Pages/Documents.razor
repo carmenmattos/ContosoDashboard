@@ -1,0 +1,165 @@
+@page "/documents"
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Forms
+@using ContosoDashboard.Models
+@using ContosoDashboard.Services
+@attribute [Authorize]
+@inject IDocumentService DocumentService
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<PageTitle>Documents - ContosoDashboard</PageTitle>
+
+<h1>Documents</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Upload documents</h5>
+        <EditForm Model="_request" OnValidSubmit="UploadFiles">
+            <DataAnnotationsValidator />
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label class="form-label">Title</label>
+                    <InputText class="form-control" @bind-Value="_request.Title" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Category</label>
+                    <InputSelect class="form-select" @bind-Value="_request.Category">
+                        <option value="">Select category</option>
+                        <option>Project Documents</option>
+                        <option>Team Resources</option>
+                        <option>Personal Files</option>
+                        <option>Reports</option>
+                        <option>Presentations</option>
+                        <option>Other</option>
+                    </InputSelect>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Files</label>
+                    <InputFile class="form-control" OnChange="OnFilesChanged" multiple />
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Description</label>
+                    <InputTextArea class="form-control" @bind-Value="_request.Description" />
+                </div>
+            </div>
+            <button class="btn btn-primary mt-3" type="submit" disabled="@(_selectedFiles.Count == 0 || uploading)">Upload</button>
+        </EditForm>
+        @if (uploading)
+        {
+            <div class="progress mt-3">
+                <div class="progress-bar progress-bar-striped progress-bar-animated"
+                     role="progressbar"
+                     style="@($"width: {_uploadProgress}%")"
+                     aria-valuenow="@_uploadProgress"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                    @_uploadProgress%
+                </div>
+            </div>
+        }
+        @foreach (var result in _results)
+        {
+            <div class="alert @(result.Success ? "alert-success" : "alert-danger") mt-2">
+                <strong>@result.FileName:</strong> @(result.Success ? "Uploaded" : $"{result.ErrorCode}: {result.Message}")
+            </div>
+        }
+    </div>
+</div>
+
+<h2>Personal Uploaded Documents</h2>
+@if (_documents.Any())
+{
+    <table class="table table-striped">
+        <thead><tr><th>Title</th><th>Category</th><th>Upload date</th><th>Size</th><th>Project</th></tr></thead>
+        <tbody>
+        @foreach (var document in _documents)
+        {
+            <tr>
+                <td>@document.Title</td>
+                <td>@document.Category</td>
+                <td>@document.UploadDateUtc.ToLocalTime().ToString("g")</td>
+                <td>@document.SizeBytes bytes</td>
+                <td>@document.ProjectId</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted">No uploaded documents.</p>
+}
+
+@code {
+    private readonly DocumentUploadRequest _request = new() { Title = "", Category = "Other" };
+    private readonly List<IBrowserFile> _selectedFiles = new();
+    private readonly List<DocumentUploadResult> _results = new();
+    private List<Document> _documents = new();
+    private bool uploading;
+    private int _uploadProgress;
+    private const long MaximumFileSize = 26214400;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var id = int.Parse(state.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "0");
+        _documents = await DocumentService.GetPersonalDocumentsAsync(id);
+    }
+
+    private void OnFilesChanged(InputFileChangeEventArgs args)
+    {
+        _selectedFiles.Clear();
+        _selectedFiles.AddRange(args.GetMultipleFiles(int.MaxValue));
+        if (_selectedFiles.Count == 1 && string.IsNullOrWhiteSpace(_request.Title))
+            _request.Title = Path.GetFileNameWithoutExtension(_selectedFiles[0].Name);
+    }
+
+    private async Task UploadFiles()
+    {
+        uploading = true;
+        _uploadProgress = 0;
+        _results.Clear();
+        var state = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var id = int.Parse(state.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "0");
+        var totalBytes = _selectedFiles.Where(file => file.Size <= MaximumFileSize).Sum(file => file.Size);
+        long copiedBytes = 0;
+        try
+        {
+            foreach (var browserFile in _selectedFiles)
+            {
+                if (browserFile.Size > MaximumFileSize)
+                {
+                    _results.Add(new DocumentUploadResult(browserFile.Name, false, null, "INVALID_SIZE", "File must be no larger than 25 MB."));
+                    continue;
+                }
+
+                await using var stream = browserFile.OpenReadStream(MaximumFileSize);
+                await using var memory = new MemoryStream();
+                var buffer = new byte[81920];
+                int bytesRead;
+                while ((bytesRead = await stream.ReadAsync(buffer)) > 0)
+                {
+                    await memory.WriteAsync(buffer.AsMemory(0, bytesRead));
+                    copiedBytes += bytesRead;
+                    _uploadProgress = totalBytes == 0 ? 100 : (int)(copiedBytes * 100 / totalBytes);
+                    await InvokeAsync(StateHasChanged);
+                }
+
+                memory.Position = 0;
+                var formFiles = new Microsoft.AspNetCore.Http.FormFileCollection
+                {
+                    new Microsoft.AspNetCore.Http.FormFile(memory, 0, memory.Length, "files", browserFile.Name)
+                };
+                _results.AddRange(await DocumentService.UploadAsync(id, formFiles, _request));
+                await InvokeAsync(StateHasChanged);
+            }
+
+            _documents = await DocumentService.GetPersonalDocumentsAsync(id);
+        }
+        finally
+        {
+            uploading = false;
+        }
+    }
+}

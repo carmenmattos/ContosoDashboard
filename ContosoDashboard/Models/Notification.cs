@@ -28,10 +28,13 @@ public class Notification
     public bool IsRead { get; set; } = false;
 
     public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+    public int? DocumentId { get; set; }
 
     // Navigation properties
     [ForeignKey("UserId")]
     public virtual User User { get; set; } = null!;
+    [ForeignKey("DocumentId")]
+    public virtual Document? Document { get; set; }
 }
 
 public enum NotificationType
@@ -42,7 +45,9 @@ public enum NotificationType
     TaskCompleted,
     TaskComment,
     ProjectUpdate,
-    SystemAnnouncement
+    SystemAnnouncement,
+    DocumentShared,
+    ProjectDocumentAdded
 }
 
 public enum NotificationPriority

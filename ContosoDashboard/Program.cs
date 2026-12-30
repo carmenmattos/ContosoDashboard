@@ -61,7 +61,6 @@ using (var scope = app.Services.CreateScope())
     try
     {
         var context = services.GetRequiredService<ApplicationDbContext>();
-        if (!context.Database.EnsureCreated())
             context.Database.Migrate();
     }
     catch (Exception ex)
